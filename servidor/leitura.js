@@ -56,7 +56,8 @@ Como preencher:
 - Transcreva o que está impresso. Quando um campo não aparece, está cortado, borrado ou você não tem certeza de algum caractere, deixe o campo como string vazia e explique em "avisos" qual campo ficou de fora e por quê. Campo vazio é melhor que palpite.
 - Datas em DD/MM/AAAA. CPF com pontos e traço. Placa sem traço e em maiúsculas.
 - Os dados do condutor vêm da CNH; os do veículo, do CRLV; o endereço, do comprovante de residência. Se um documento não foi enviado, deixe o grupo dele vazio e diga isso em "avisos".
-- Também vai para "avisos" o que um consultor experiente notaria: documento diferente do que o rótulo diz, CNH vencida, proprietário do veículo diferente do condutor, titular do comprovante diferente do condutor, comprovante com mais de 3 meses, foto ilegível que vale pedir de novo.`;
+- Também vai para "avisos" o que um consultor experiente notaria: documento diferente do que o rótulo diz, CNH vencida, proprietário do veículo diferente do condutor, titular do comprovante diferente do condutor, comprovante com mais de 3 meses, foto ilegível que vale pedir de novo.
+- Antes de afirmar que um prazo venceu ou que um documento passou de 3 meses, faça a conta passo a passo no raciocínio, a partir da data de hoje informada no pedido.`;
 
 const NOMES = { cnh: "CNH", veiculo: "Documento do veículo (CRLV)", residencia: "Comprovante de residência" };
 const IMAGENS = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -81,7 +82,8 @@ export function criarLeitor(apiKey) {
       } else pulados.push(`${NOMES[d.tipo]} está num formato de foto (${d.mime}) que não dá para ler automaticamente. Peça ao cliente em JPG ou PDF.`);
     }
     if (!content.length) throw new LeituraFalhou(pulados[0] || "Nenhum documento para ler.");
-    content.push({ type: "text", text: "Transcreva os campos destes documentos." });
+    const hoje = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Fortaleza" });
+    content.push({ type: "text", text: `Hoje é ${hoje}. Transcreva os campos destes documentos.` });
 
     let resposta;
     try {
